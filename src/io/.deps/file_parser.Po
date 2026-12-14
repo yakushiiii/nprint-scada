@@ -802,7 +802,8 @@ src/io/file_parser.o: src/io/file_parser.cpp include/io/file_parser.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_s_ifmt.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_filesec_t.h \
   include/packet/radiotap_header.hpp include/packet/packet_header.hpp \
-  include/packet/wlan_header.hpp include/packet/ethernet_header.hpp \
+  include/packet/wlan_header.hpp include/packet/c37118_header.hpp \
+  include/packet/ethernet_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/if_ether.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/ethernet.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/if_arp.h \
@@ -1644,6 +1645,7 @@ include/io/file_writer.hpp:
 include/packet/radiotap_header.hpp:
 include/packet/packet_header.hpp:
 include/packet/wlan_header.hpp:
+include/packet/c37118_header.hpp:
 include/packet/ethernet_header.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/if_ether.h:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/net/ethernet.h:
