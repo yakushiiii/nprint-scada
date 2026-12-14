@@ -803,8 +803,8 @@ src/packet/superpacket.o: src/packet/superpacket.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/in_systm.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip_icmp.h \
-  include/packet/iec104_header.hpp include/packet/ipv4_header.hpp \
-  include/packet/ipv6_header.hpp \
+  include/packet/iec104_header.hpp include/packet/c37118_header.hpp \
+  include/packet/ipv4_header.hpp include/packet/ipv6_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip6.h \
   include/packet/payload.hpp include/packet/tcp_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/tcp.h \
@@ -1617,6 +1617,7 @@ include/packet/icmp_header.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/in_systm.h:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip_icmp.h:
 include/packet/iec104_header.hpp:
+include/packet/c37118_header.hpp:
 include/packet/ipv4_header.hpp:
 include/packet/ipv6_header.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip6.h:
