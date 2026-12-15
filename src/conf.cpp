@@ -8,16 +8,16 @@
 
 Config::Config() {
     this->radiotap = 0;
-    this->wlan = 0;
-    this->eth = 0;
-    this->ipv4 = 0;
-    this->ipv6 = 0;
-    this->tcp = 0;
-    this->udp = 0;
-    this->icmp = 0;
-    this->iec104 = 0;
-    this->c37118 = 0;
-    this->payload = 0;
+    this->wlan = 1;
+    this->eth = 1;
+    this->ipv4 = 1;
+    this->ipv6 = 1;
+    this->tcp = 1;
+    this->udp = 1;
+    this->icmp = 1;
+    this->iec104 = 1;
+    this->c37118 = 1;
+    this->payload = 250;
     this->fill_with = -1;
     this->num_packets = 0;
     this->absolute_timestamps = 0;
