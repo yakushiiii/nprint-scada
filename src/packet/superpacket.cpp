@@ -212,10 +212,17 @@ void SuperPacket::process_tcp_payload(void *pload, uint32_t pload_len){
         }
     }
 
-    if(pload_len >= 8){
-        if ((port_src == "502" || port_dst == "502") && (bytes[1] == 0x00) && (bytes[2] >= 2 || bytes[2] <= 254)){ //MAY NEED TO CHANGE PORT NUMBERS
+    if((pload_len >= 8) && (port_src == "502" || port_dst == "502")){ //MAY NEED TO CHANGE PORT NUMBERS
+        uint16_t protocol_id = (bytes[2] << 8) | bytes[3];
+        uint16_t length = (bytes[4] << 8) | bytes[5];
+        uint8_t func_code = bytes[7];
+        if ((protocol_id == 0x00) 
+        && (length >= 2 && length <= 254) 
+        && (pload_len >= (length+6))
+        && (func_code != 0x00) 
+        && (func_code != 0x80)){
             modbus_tcp_header.set_raw(pload);
-            modbus_tcp_header.set_info(pload_len);
+           modbus_tcp_header.set_info(pload_len);
         }
     }
 
