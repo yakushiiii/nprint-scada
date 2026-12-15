@@ -114,6 +114,7 @@ am_nprint_OBJECTS = src/conf.$(OBJEXT) src/nprint.$(OBJEXT) \
 	src/packet/ipv6_header.$(OBJEXT) \
 	src/packet/iec104_header.$(OBJEXT) \
 	src/packet/c37118_header.$(OBJEXT) \
+	src/packet/modbus_tcp_header.$(OBJEXT) \
 	src/packet/packet_header.$(OBJEXT) \
 	src/packet/payload.$(OBJEXT) src/io/pcap_parser.$(OBJEXT) \
 	src/io/stringfile_parser.$(OBJEXT) \
@@ -152,6 +153,7 @@ am__depfiles_remade = src/$(DEPDIR)/conf.Po src/$(DEPDIR)/nprint.Po \
 	src/packet/$(DEPDIR)/iec104_header.Po \
 	src/packet/$(DEPDIR)/ipv4_header.Po \
 	src/packet/$(DEPDIR)/ipv6_header.Po \
+	src/packet/$(DEPDIR)/modbus_tcp_header.Po \
 	src/packet/$(DEPDIR)/packet_header.Po \
 	src/packet/$(DEPDIR)/payload.Po \
 	src/packet/$(DEPDIR)/radiotap_header.Po \
@@ -363,7 +365,7 @@ top_builddir = .
 top_srcdir = .
 AUTOMAKE_OPTIONS = subdir-objects
 nprint_SOURCES = src/conf.cpp src/nprint.cpp src/io/file_parser.cpp src/io/file_writer.cpp \
-				src/packet/icmp_header.cpp src/packet/ipv4_header.cpp src/packet/ipv6_header.cpp src/packet/iec104_header.cpp src/packet/c37118_header.cpp \
+				src/packet/icmp_header.cpp src/packet/ipv4_header.cpp src/packet/ipv6_header.cpp src/packet/iec104_header.cpp src/packet/c37118_header.cpp src/packet/modbus_tcp_header.cpp \
 				src/packet/packet_header.cpp src/packet/payload.cpp src/io/pcap_parser.cpp \
 				src/io/stringfile_parser.cpp src/packet/superpacket.cpp src/packet/tcp_header.cpp \
 				src/packet/udp_header.cpp src/io/nprint_parser.cpp \
@@ -371,7 +373,7 @@ nprint_SOURCES = src/conf.cpp src/nprint.cpp src/io/file_parser.cpp src/io/file_
 				src/packet/wlan_header.cpp src/packet/radiotap_header.cpp \
 				src/stats.cpp \
 				include/conf.hpp include/io/file_parser.hpp include/io/file_writer.hpp \
-				include/packet/icmp_header.hpp include/packet/ipv4_header.hpp include/packet/ipv6_header.hpp include/packet/iec104_header.hpp include/packet/c37118_header.hpp \
+				include/packet/icmp_header.hpp include/packet/ipv4_header.hpp include/packet/ipv6_header.hpp include/packet/iec104_header.hpp include/packet/c37118_header.hpp include/packet/modbus_tcp_header.hpp \
 				include/packet/packet_header.hpp include/packet/payload.hpp include/io/pcap_parser.hpp \
 				include/io/stringfile_parser.hpp include/packet/superpacket.hpp include/packet/tcp_header.hpp \
 				include/packet/udp_header.hpp include/io/nprint_parser.hpp \
@@ -511,6 +513,8 @@ src/packet/iec104_header.$(OBJEXT): src/packet/$(am__dirstamp) \
 	src/packet/$(DEPDIR)/$(am__dirstamp)
 src/packet/c37118_header.$(OBJEXT): src/packet/$(am__dirstamp) \
 	src/packet/$(DEPDIR)/$(am__dirstamp)
+src/packet/modbus_tcp_header.$(OBJEXT): src/packet/$(am__dirstamp) \
+	src/packet/$(DEPDIR)/$(am__dirstamp)
 src/packet/packet_header.$(OBJEXT): src/packet/$(am__dirstamp) \
 	src/packet/$(DEPDIR)/$(am__dirstamp)
 src/packet/payload.$(OBJEXT): src/packet/$(am__dirstamp) \
@@ -562,6 +566,7 @@ include src/packet/$(DEPDIR)/icmp_header.Po # am--include-marker
 include src/packet/$(DEPDIR)/iec104_header.Po # am--include-marker
 include src/packet/$(DEPDIR)/ipv4_header.Po # am--include-marker
 include src/packet/$(DEPDIR)/ipv6_header.Po # am--include-marker
+include src/packet/$(DEPDIR)/modbus_tcp_header.Po # am--include-marker
 include src/packet/$(DEPDIR)/packet_header.Po # am--include-marker
 include src/packet/$(DEPDIR)/payload.Po # am--include-marker
 include src/packet/$(DEPDIR)/radiotap_header.Po # am--include-marker
@@ -982,6 +987,7 @@ distclean: distclean-am
 	-rm -f src/packet/$(DEPDIR)/iec104_header.Po
 	-rm -f src/packet/$(DEPDIR)/ipv4_header.Po
 	-rm -f src/packet/$(DEPDIR)/ipv6_header.Po
+	-rm -f src/packet/$(DEPDIR)/modbus_tcp_header.Po
 	-rm -f src/packet/$(DEPDIR)/packet_header.Po
 	-rm -f src/packet/$(DEPDIR)/payload.Po
 	-rm -f src/packet/$(DEPDIR)/radiotap_header.Po
@@ -1050,6 +1056,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f src/packet/$(DEPDIR)/iec104_header.Po
 	-rm -f src/packet/$(DEPDIR)/ipv4_header.Po
 	-rm -f src/packet/$(DEPDIR)/ipv6_header.Po
+	-rm -f src/packet/$(DEPDIR)/modbus_tcp_header.Po
 	-rm -f src/packet/$(DEPDIR)/packet_header.Po
 	-rm -f src/packet/$(DEPDIR)/payload.Po
 	-rm -f src/packet/$(DEPDIR)/radiotap_header.Po

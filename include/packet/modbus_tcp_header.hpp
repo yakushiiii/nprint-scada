@@ -17,7 +17,7 @@ class ModbusTCPHeader : public PacketHeader {
     void get_bitstring_header(std::vector<std::string> &to_fill);
     
     /* Header Specific */
-    void set_info(uint32_t iec104_bytes);
+    void set_info(uint32_t modbus_tcp_bytes);
 
   private:
     uint8_t *raw = NULL;

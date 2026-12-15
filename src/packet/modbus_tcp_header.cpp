@@ -1,4 +1,5 @@
 #include "modbus_tcp_header.hpp"
+#include <algorithm>
 
 /*WORK IN PROGRESS -SOFIA */
 
@@ -17,22 +18,20 @@ void ModbusTCPHeader::print_header(FILE *out) {
         return;
     } 
 
-    //change
-    if (!(raw[2] & 0x01) && modbus_tcp_bytes >= 9) {
-        fprintf(out, "IEC104 header: length: %u, ctrl1: %u, typeID: %u, COT: %u\n",
-        raw[1], raw[2], raw[6], raw[8]);
-    } else {
-        fprintf(out, "IEC104 header: length: %u, ctrl1: %u\n",
-           raw[1], raw[2]);
-    }
-
+    uint16_t trans_id = (raw[0] << 8) | raw[1];
+    uint16_t protocol_id = (raw[2] << 8) | raw[3];
+    uint16_t length = (raw[4] << 8) | raw[5];
+    uint8_t unit_id = raw[6];
+    uint8_t func_code = raw[7];
+    fprintf(out, "Modbus TCP header: transID: %u, protocolID: %u, length: %u, unitID: %u, exception: %u, func code: %u\n",
+        trans_id, protocol_id, length, unit_id, (func_code >> 7), func_code);
 }
 
 uint32_t ModbusTCPHeader::get_header_len() {
     if (raw == NULL){
         return 0;
     }
-    return raw[1] + 2; // because the length is explicitly stated in iec104 as the second byte, then add 2 for the inital byte that marks the packet as iec104 and the length byte
+    return (((uint32_t)raw[4] << 8) | raw[5]) + 6;
 }
 
 uint32_t ModbusTCPHeader::get_bytes_represented() {
@@ -45,11 +44,11 @@ uint32_t ModbusTCPHeader::get_bytes_represented() {
 void ModbusTCPHeader::get_bitstring(std::vector<int8_t> &to_fill, int8_t fill_with) {
     if (raw == NULL){
         make_bitstring(SIZE_MODBUS_TCP_HEADER_BITSTRING, NULL, to_fill, fill_with);
-    } else if (!(raw[2] & 0x01) && modbus_tcp_bytes >= 15){ //change
-        make_bitstring(SIZE_MODBUS_TCP_HEADER_BITSTRING, raw, to_fill, fill_with);
     } else{
-        make_bitstring(6, raw, to_fill, fill_with);
-        make_bitstring(9, NULL, to_fill, fill_with);
+        uint32_t n = get_bytes_represented();
+        make_bitstring(n, raw, to_fill, fill_with);
+        make_bitstring(SIZE_MODBUS_TCP_HEADER_BITSTRING - n, NULL, to_fill, fill_with);
+
     }
 }
 

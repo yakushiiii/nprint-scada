@@ -6,6 +6,7 @@
  */
 
 #include "superpacket.hpp"
+#include <algorithm>
 
 void SuperPacket::print_packet(FILE *out) {
     fprintf(out, "Superpacket {\n");
@@ -189,12 +190,18 @@ void SuperPacket::get_bitstring(Config *c, std::vector<int8_t> &to_fill) {
         udp_header.get_bitstring(to_fill, c->fill_with);
     if (c->icmp == 1)
         icmp_header.get_bitstring(to_fill, c->fill_with);
-    if (c->iec104 == 1)
+    if (c->iec104 == 1) {
         iec104_header.get_bitstring(to_fill, c->fill_with);
-    if (c->c37118 == 1)
+        skip = std::max(skip, iec104_header.get_bytes_represented());
+    }
+    if (c->c37118 == 1) {
         c37118_header.get_bitstring(to_fill, c->fill_with);
-    if (c->modbus_tcp == 1)
+        skip = std::max(skip, c37118_header.get_bytes_represented());
+    }
+    if (c->modbus_tcp == 1) {
         modbus_tcp_header.get_bitstring(to_fill, c->fill_with);
+        skip = std::max(skip, modbus_tcp_header.get_bytes_represented());
+    }
     if (c->payload != 0)
         payload.get_bitstring(to_fill, c->fill_with, skip);
 }
@@ -238,7 +245,6 @@ void SuperPacket::process_tcp_payload(void *pload, uint32_t pload_len){
             c37118_header.set_info(pload_len);
         }
     }
-    //add modbus one here
 }
 
 void SuperPacket::process_udp_payload(void *pload, uint32_t pload_len){
