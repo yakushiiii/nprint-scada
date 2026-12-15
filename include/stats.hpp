@@ -30,6 +30,7 @@ class Stats {
         uint64_t icmp = 0;
         uint64_t iec104 = 0;
         uint64_t c37118 = 0;
+        uint64_t modbus_tcp = 0;
 };
 
 #endif

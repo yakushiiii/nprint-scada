@@ -51,6 +51,7 @@ static struct argp_option options[] = {
     {"icmp", 'i', 0, 0, "include icmp headers"},
     {"iec104", 'I', 0, 0, "include IEC 60870-5-104 headers (TCP 2404)"},
     {"c37118", 'E', 0, 0, "include C37.118 headers"},
+    {"modbus_tcp", 'M', 0, 0, "include Modbus TCP headers"},
     {"payload", 'p', "PAYLOAD_SIZE", 0, "include n bytes of payload"},
     {"absolute_timestamps", 'A', 0, 0, "include absolute timestmap field"},
     {"relative_timestamps", 'R', 0, 0, "include relative timestamp field"},
@@ -153,6 +154,16 @@ c37118 c37118_timequal    8
 c37118 c37118_fracsec    24
 c37118 c37118_stat_cmd   16
 
+# Modbus TCP
+modbus_tcp modbus_tcp_trans_id    16
+modbus_tcp modbus_tcp_proto_id    16
+modbus_tcp modbus_tcp_length      16
+modbus_tcp modbus_tcp_unit_id      8
+modbus_tcp modbus_tcp_exception    1
+modbus_tcp modbus_tcp_func_code    7
+modbus_tcp modbus_tcp_data_0      16
+modbus_tcp modbus_tcp_data_1      16
+
 # Payload
 payload payload_bit n
 
@@ -236,6 +247,9 @@ static error_t parse_opt(int key, char *arg, struct argp_state *state) {
         break;
     case 'E':
         arguments->c37118 = 1;
+        break;
+    case 'M':
+        arguments->modbus_tcp = 1;
         break;
     case 'p':
         arguments->payload = atoi(arg);

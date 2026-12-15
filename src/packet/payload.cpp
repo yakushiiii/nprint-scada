@@ -23,20 +23,23 @@ uint32_t Payload::get_header_len() {
 }
 
 void Payload::get_bitstring(std::vector<int8_t> &to_fill, int8_t fill_with) {
-    int32_t zero_byte_width;
-    zero_byte_width = max_payload_len - n_bytes;
-    /* If no payload fill with max payload bytes */
-    if (n_bytes == 0) {
+        get_bitstring(to_fill, fill_with, 0);
+}
+
+void Payload::get_bitstring(std::vector<int8_t> &to_fill, int8_t fill_with,
+                            uint32_t skip) {
+    if (skip > n_bytes) skip = n_bytes;
+    uint8_t *start = (uint8_t *)raw + skip;
+    uint32_t remaining = n_bytes - skip;
+    int32_t zero_byte_width = max_payload_len - remaining;
+
+    if (remaining == 0) {
         make_bitstring(max_payload_len, NULL, to_fill, fill_with);
-    }
-    /* If payload but payload is smaller than maximum payload length */
-    else if (zero_byte_width > 0) {
-        make_bitstring(n_bytes, raw, to_fill, fill_with);
+    } else if (zero_byte_width > 0) {
+        make_bitstring(remaining, start, to_fill, fill_with);
         make_bitstring(zero_byte_width, NULL, to_fill, fill_with);
-    }
-    /* Payload is larger or as large as maximum payload length, */
-    else {
-        make_bitstring(max_payload_len, raw, to_fill, fill_with);
+    } else {
+        make_bitstring(max_payload_len, start, to_fill, fill_with);
     }
 }
 

@@ -31,6 +31,12 @@ uint32_t C37118Header::get_header_len() {
     return ((uint32_t)raw[2] << 8)|raw[3];
 }
 
+// C37118Header: mirrors its get_bitstring branches
+uint32_t C37118Header::get_bytes_represented() {
+    if (raw == NULL) return 0;
+    return (c37118_bytes >= 16) ? SIZE_C37118_HEADER_BITSTRING : 14;
+}
+
 void C37118Header::get_bitstring(std::vector<int8_t> &to_fill, int8_t fill_with) {
     if (raw == NULL){
         make_bitstring(SIZE_C37118_HEADER_BITSTRING, NULL, to_fill, fill_with);

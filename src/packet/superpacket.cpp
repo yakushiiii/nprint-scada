@@ -19,6 +19,7 @@ void SuperPacket::print_packet(FILE *out) {
     icmp_header.print_header(out);
     iec104_header.print_header(out);
     c37118_header.print_header(out);
+    modbus_tcp_header.print_header(out);
     payload.print_header(out);
     fprintf(out, "}\n");
 }
@@ -171,6 +172,7 @@ bool SuperPacket::process_v6(void *pkt) {
 }
 
 void SuperPacket::get_bitstring(Config *c, std::vector<int8_t> &to_fill) {
+    uint32_t skip = 0;
     if (c->radiotap == 1)
         radiotap_header.get_bitstring(to_fill, c->fill_with);
     if (c->wlan == 1)
@@ -191,8 +193,10 @@ void SuperPacket::get_bitstring(Config *c, std::vector<int8_t> &to_fill) {
         iec104_header.get_bitstring(to_fill, c->fill_with);
     if (c->c37118 == 1)
         c37118_header.get_bitstring(to_fill, c->fill_with);
+    if (c->modbus_tcp == 1)
+        modbus_tcp_header.get_bitstring(to_fill, c->fill_with);
     if (c->payload != 0)
-        payload.get_bitstring(to_fill, c->fill_with);
+        payload.get_bitstring(to_fill, c->fill_with, skip);
 }
 
 void SuperPacket::process_tcp_payload(void *pload, uint32_t pload_len){
@@ -208,6 +212,13 @@ void SuperPacket::process_tcp_payload(void *pload, uint32_t pload_len){
         }
     }
 
+    if(pload_len >= 8){
+        if ((port_src == "502" || port_dst == "502") && (bytes[1] == 0x00) && (bytes[2] >= 2 || bytes[2] <= 254)){ //MAY NEED TO CHANGE PORT NUMBERS
+            modbus_tcp_header.set_raw(pload);
+            modbus_tcp_header.set_info(pload_len);
+        }
+    }
+
     if(pload_len >= 16){
         uint32_t framesize = ((uint32_t)bytes[2] << 8) | bytes[3];
         if ((port_src == "4712" || port_dst == "4712") //it is possible that these are not the ports used
@@ -220,7 +231,7 @@ void SuperPacket::process_tcp_payload(void *pload, uint32_t pload_len){
             c37118_header.set_info(pload_len);
         }
     }
-    
+    //add modbus one here
 }
 
 void SuperPacket::process_udp_payload(void *pload, uint32_t pload_len){

@@ -22,6 +22,7 @@
 #include "icmp_header.hpp"
 #include "iec104_header.hpp"
 #include "c37118_header.hpp"
+#include "modbus_tcp_header.hpp"
 #include "ipv4_header.hpp"
 #include "ipv6_header.hpp"
 #include "payload.hpp"
@@ -57,6 +58,7 @@ class SuperPacket {
     IPv6Header ipv6_header;
     IEC104Header iec104_header;
     C37118Header c37118_header;
+    ModbusTCPHeader modbus_tcp_header;
     TCPHeader tcp_header;
     UDPHeader udp_header;
     ICMPHeader icmp_header;

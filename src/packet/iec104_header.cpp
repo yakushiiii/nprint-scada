@@ -34,6 +34,13 @@ uint32_t IEC104Header::get_header_len() {
     return raw[1] + 2; // because the length is explicitly stated in iec104 as the second byte, then add 2 for the inital byte that marks the packet as iec104 and the length byte
 }
 
+// IEC104Header: full I-frame = 15, otherwise the 6-byte APCI
+uint32_t IEC104Header::get_bytes_represented() {
+    if (raw == NULL) return 0;
+    if (!(raw[2] & 0x01) && iec104_bytes >= 15) return SIZE_IEC104_HEADER_BITSTRING;
+    return 6;
+}
+
 void IEC104Header::get_bitstring(std::vector<int8_t> &to_fill, int8_t fill_with) {
     if (raw == NULL){
         make_bitstring(SIZE_IEC104_HEADER_BITSTRING, NULL, to_fill, fill_with);

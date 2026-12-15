@@ -31,6 +31,7 @@ class Config {
     uint8_t icmp;
     uint8_t iec104;
     uint8_t c37118;
+    uint8_t modbus_tcp;
     uint32_t payload;
 
     /*  Output modification */

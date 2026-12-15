@@ -17,6 +17,7 @@ Config::Config() {
     this->icmp = 0;
     this->iec104 = 0;
     this->c37118 = 0;
+    this->modbus_tcp = 0;
     this->payload = 0;
     this->fill_with = -1;
     this->num_packets = 0;
