@@ -49,6 +49,8 @@ static struct argp_option options[] = {
     {"tcp", 't', 0, 0, "include tcp headers"},
     {"udp", 'u', 0, 0, "include udp headers"},
     {"icmp", 'i', 0, 0, "include icmp headers"},
+    {"iec104", 'I', 0, 0, "include IEC 60870-5-104 headers (TCP 2404)"},
+    {"c37118", 'E', 0, 0, "include C37.118 headers"},
     {"payload", 'p', "PAYLOAD_SIZE", 0, "include n bytes of payload"},
     {"absolute_timestamps", 'A', 0, 0, "include absolute timestmap field"},
     {"relative_timestamps", 'R', 0, 0, "include relative timestamp field"},
@@ -124,6 +126,32 @@ icmp icmp_type     8
 icmp icmp_code     8
 icmp icmp_cksum    16
 icmp icmp_roh      32
+
+# IEC104
+iec104 iec104_start  8
+iec104 iec104_len  8
+iec104 iec104_ctrl1  8
+iec104 iec104_ctrl2  8
+iec104 iec104_ctrl3  8
+iec104 iec104_ctrl4  8
+iec104 iec104_typeID  8
+iec104 iec104_VSQ          8
+iec104 iec104_COT          8
+iec104 iec104_orig_addr    8
+iec104 iec104_common_addr 16
+iec104 iec104_ioa         24
+
+# C37.118
+c37118 c37118_sync        8
+c37118 c37118_reserved    1
+c37118 c37118_frametype   3
+c37118 c37118_version     4
+c37118 c37118_framesize  16
+c37118 c37118_idcode     16
+c37118 c37118_soc        32
+c37118 c37118_timequal    8
+c37118 c37118_fracsec    24
+c37118 c37118_stat_cmd   16
 
 # Payload
 payload payload_bit n
@@ -202,6 +230,12 @@ static error_t parse_opt(int key, char *arg, struct argp_state *state) {
         break;
     case 'i':
         arguments->icmp = 1;
+        break;
+    case 'I':
+        arguments->iec104 = 1;
+        break;
+    case 'E':
+        arguments->c37118 = 1;
         break;
     case 'p':
         arguments->payload = atoi(arg);

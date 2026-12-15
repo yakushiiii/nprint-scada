@@ -14,7 +14,9 @@ Config::Config() {
     this->ipv6 = 1;
     this->tcp = 1;
     this->udp = 1;
-    this->icmp = 1;
+    this->icmp = 0;
+    this->iec104 = 0;
+    this->c37118 = 0;
     this->payload = 250;
     this->fill_with = -1;
     this->num_packets = 0;
