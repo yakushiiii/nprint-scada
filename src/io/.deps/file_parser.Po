@@ -814,7 +814,8 @@ src/io/file_parser.o: src/io/file_parser.cpp include/io/file_parser.hpp \
   include/packet/iec104_header.hpp include/packet/ipv4_header.hpp \
   include/packet/ipv6_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip6.h \
-  include/packet/payload.hpp include/packet/tcp_header.hpp \
+  include/packet/modbus_tcp_header.hpp include/packet/payload.hpp \
+  include/packet/tcp_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/tcp.h \
   include/packet/udp_header.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/udp.h \
@@ -1658,6 +1659,7 @@ include/packet/iec104_header.hpp:
 include/packet/ipv4_header.hpp:
 include/packet/ipv6_header.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/ip6.h:
+include/packet/modbus_tcp_header.hpp:
 include/packet/payload.hpp:
 include/packet/tcp_header.hpp:
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/netinet/tcp.h:

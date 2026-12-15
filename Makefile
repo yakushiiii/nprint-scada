@@ -268,7 +268,7 @@ AWK = awk
 CC = gcc -std=gnu23
 CCDEPMODE = depmode=gcc3
 CFLAGS = -g -O2
-CPPFLAGS = 
+CPPFLAGS = -I/opt/homebrew/opt/argp-standalone/include
 CSCOPE = cscope
 CTAGS = ctags
 CXX = g++
@@ -287,7 +287,7 @@ INSTALL_DATA = ${INSTALL} -m 644
 INSTALL_PROGRAM = ${INSTALL}
 INSTALL_SCRIPT = ${INSTALL}
 INSTALL_STRIP_PROGRAM = $(install_sh) -c -s
-LDFLAGS = 
+LDFLAGS = -L/opt/homebrew/opt/argp-standalone/lib
 LIBOBJS = 
 LIBS = -lpcap 
 LTLIBOBJS = 

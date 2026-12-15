@@ -25,6 +25,7 @@
 #include "iec104_header.hpp"
 #include "ipv4_header.hpp"
 #include "ipv6_header.hpp"
+#include "modbus_tcp_header.hpp"
 #include "payload.hpp"
 #include "tcp_header.hpp"
 #include "udp_header.hpp"
