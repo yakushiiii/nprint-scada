@@ -41,31 +41,41 @@ SuperPacket::SuperPacket(void *pkt, uint32_t max_payload_len, uint32_t linktype,
     
     default:
         this->max_payload_len = max_payload_len;
+        if (caplen < sizeof(struct ether_header)) {
+            parseable = false;
+            break;
+        }
         eth = (struct ether_header *)pkt;
+        ethernet_header.set_raw(eth);
         etype = ntohs(eth->ether_type);
+        u_char *l3 = (u_char *)pkt + sizeof(struct ether_header);
+        uint32_t l3len = caplen - sizeof(struct ether_header);
 
         /*########### GOOSE handling ###########*/
-        if (etype == 0x88B8 && caplen > sizeof(struct ether_header)) {
-            ethernet_header.set_raw(eth);
-            payload.set_raw((u_char *)pkt + sizeof(struct ether_header));
-            payload.set_info(caplen - sizeof(struct ether_header), max_payload_len);
+        /*VLAN tag handling*/
+        if (etype == 0x8100 && l3len >= 4) {
+            etype = ntohs(*(uint16_t *)(l3 + 2));
+            l3 += 4;
+            l3len -= 4;
+        }
+
+        /*############ SV handling ###########*/
+        if (etype == 0x88B8 || etype == 0x88BA) {
+            payload.set_raw(l3);
+            payload.set_info(l3len, max_payload_len);
             parseable = true;
             break;
         }
 
-        /* Check if packet has an ethernet header */
-        if ((ntohs(eth->ether_type) == ETHERTYPE_IP) ||
-            ((ntohs(eth->ether_type) == 0x86DD))) {
-            ethernet_header.set_raw(eth);
-            ipv4h = (struct ip *)&eth[1];
-        } else {
-            ipv4h = (struct ip *)pkt;
-        }
-
-        if (ipv4h->ip_v == 4) {
-            parseable = process_v4((void *)ipv4h);
-        } else if (ipv4h->ip_v == 6) {
-            parseable = process_v6((void *)ipv4h);
+        if (etype == ETHERTYPE_IP || etype == 0x86DD) {
+            ipv4h = (struct ip *)l3;
+            if (ipv4h->ip_v == 4) {
+                parseable = process_v4((void *)ipv4h);
+            } else if (ipv4h->ip_v == 6) {
+                parseable = process_v6((void *)ipv4h);
+            } else {
+                parseable = false;
+            }
         } else {
             parseable = false;
         }
@@ -168,7 +178,7 @@ void SuperPacket::get_bitstring(Config *c, std::vector<int8_t> &to_fill) {
     if (c->radiotap == 1)
         radiotap_header.get_bitstring(to_fill, c->fill_with);
     if (c->wlan == 1)
-        radiotap_header.get_bitstring(to_fill, c->fill_with);
+        wlan_header.get_bitstring(to_fill, c->fill_with);
     if (c->eth == 1)
         ethernet_header.get_bitstring(to_fill, c->fill_with);
     if (c->ipv4 == 1)
